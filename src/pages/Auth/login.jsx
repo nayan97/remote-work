@@ -1,0 +1,77 @@
+import React, { useState } from 'react';
+
+const Login = () => {
+  const [form, setForm] = useState({
+    email: '',
+    password: '',
+  });
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    console.log('Login form submitted:', form);
+    // Add your login logic here
+  };
+
+  const handleGoogleLogin = () => {
+    console.log('Google Login Clicked');
+    // Add Google login logic here
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+      <form onSubmit={handleLogin} className="bg-white p-8 rounded shadow-md w-full max-w-md">
+        <h2 className="text-2xl font-bold mb-6 text-center">Login</h2>
+
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          value={form.email}
+          onChange={handleChange}
+          className="w-full p-2 mb-4 border rounded"
+          required
+        />
+
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          value={form.password}
+          onChange={handleChange}
+          className="w-full p-2 mb-4 border rounded"
+          required
+        />
+
+        <button
+          type="submit"
+          className="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700"
+        >
+          Login
+        </button>
+
+        <p className="text-center mt-4">
+          Don’t have an account?{' '}
+          <a href="/register" className="text-blue-600 hover:underline">
+            Register here
+          </a>
+        </p>
+
+        <div className="mt-6 text-center">
+          <button
+            type="button"
+            onClick={handleGoogleLogin}
+            className="w-full bg-red-500 text-white p-2 rounded hover:bg-red-600"
+          >
+            Continue with Google
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+};
+
+export default Login;

@@ -1,4 +1,6 @@
 import React from 'react';
+import { NavLink } from 'react-router';
+
 
 const Header = () => {
     return (
@@ -25,24 +27,19 @@ const Header = () => {
                     </div>
                     <a className="btn btn-ghost text-xl">daisyUI</a>
                 </div>
-                <div className="navbar-center hidden lg:flex">
-                    <ul className="menu menu-horizontal px-1">
-                    <li><a>Item 1</a></li>
-                    <li>
-                        <details>
-                        <summary>Parent</summary>
-                        <ul className="p-2">
-                            <li><a>Submenu 1</a></li>
-                            <li><a>Submenu 2</a></li>
+                    <div className="navbar-center hidden lg:flex">
+                        <ul className="menu menu-horizontal px-1">
+                            <li><NavLink to="/">Home</NavLink></li>
+                            <li><NavLink to="/about">About</NavLink></li>
+                            <li><NavLink to="/services">Services</NavLink></li>
+                            <li><NavLink to="/contact">Contact</NavLink></li>
                         </ul>
-                        </details>
-                    </li>
-                    <li><a>Item 3</a></li>
-                    </ul>
-                </div>
-                <div className="navbar-end">
-                    <a className="btn">Button</a>
-                </div>
+                        </div>
+
+                        <div className="navbar-end">
+                            <NavLink className="btn" to="/login">Login</NavLink>
+                            <NavLink className="btn" to="/register">Register</NavLink>
+                    </div>
                 </div>
         </div>
     );
