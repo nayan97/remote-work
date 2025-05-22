@@ -1,4 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, use} from 'react';
+import { AuthContext } from '../../Contexts/AuthContext';
+
+
 
 const Register = () => {
   const [form, setForm] = useState({
@@ -12,16 +15,51 @@ const Register = () => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
+ const {createUser} = use(AuthContext);
+
   const handleRegister = (e) => {
     e.preventDefault();
-    console.log('Form submitted:', form);
-    // Add your registration logic here (e.g., Firebase or API)
+    const form = e.target;
+    const formData = new FormData(form);
+    
+    const {email, password, ...userProfile} = Object.fromEntries(formData.entries())
+
+
+
+    console.log('Form submitted:', email, password, userProfile);
+
+      createUser(email, password)
+        .then(result =>{
+          console.log(result.user);
+          
+          //save user in the db
+          fetch('http://localhost:3000/users',{
+            method: 'POST',
+            headers: {
+              'content-type': 'application/json'
+            },
+            body: JSON.stringify(userProfile)
+          })
+            .then(res => res.json())
+            .then(data =>{
+              console.log('after profile save', data);
+              
+            })
+        })
+          .catch((error) => {
+          console.log(error)
+            
+      });
+
+    
   };
 
   const handleGoogleLogin = () => {
     console.log('Google Login Clicked');
-    // Add Google login logic here
   };
+
+   
+ 
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
@@ -35,7 +73,6 @@ const Register = () => {
           value={form.name}
           onChange={handleChange}
           className="w-full p-2 mb-4 border rounded"
-          required
         />
 
         <input
@@ -49,7 +86,7 @@ const Register = () => {
         />
 
         <input
-          type="url"
+          type="text"
           name="photoURL"
           placeholder="Photo URL"
           value={form.photoURL}

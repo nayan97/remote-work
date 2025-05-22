@@ -1,4 +1,4 @@
-import React, { useState, use } from 'react';
+import React, { useState} from 'react';
 import { AuthContext } from '../../Contexts/AuthContext';
 
 const Login = () => {
@@ -22,8 +22,7 @@ const Login = () => {
     // Add Google login logic here
   };
 
-  const user = use(AuthContext);
-  console.log(user)
+
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
