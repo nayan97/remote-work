@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, use } from 'react';
+import { AuthContext } from '../../Contexts/AuthContext';
 
 const Login = () => {
   const [form, setForm] = useState({
@@ -20,6 +21,9 @@ const Login = () => {
     console.log('Google Login Clicked');
     // Add Google login logic here
   };
+
+  const user = use(AuthContext);
+  console.log(user)
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
