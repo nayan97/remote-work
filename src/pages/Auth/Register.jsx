@@ -1,5 +1,6 @@
 import React, { useState, use} from 'react';
 import { AuthContext } from '../../Contexts/AuthContext';
+import Swal from 'sweetalert2';
 
 
 
@@ -42,7 +43,19 @@ const Register = () => {
           })
             .then(res => res.json())
             .then(data =>{
-              console.log('after profile save', data);
+              if(data.insertedId){
+                
+                console.log("added");
+                Swal.fire({
+                    position: "center",
+                    icon: "success",
+                    title: "Your work has been saved",
+                    showConfirmButton: false,
+                    timer: 2000
+                  });
+
+                  form.reset();
+              }
               
             })
         })
