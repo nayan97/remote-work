@@ -1,8 +1,18 @@
-import React from 'react';
+import React, {use} from 'react';
 import { NavLink } from 'react-router';
+import { AuthContext } from '../Contexts/AuthContext';
 
 
 const Header = () => {
+    const {user, logOutUser} = use(AuthContext);
+    console.log(user);
+
+      const handleLogout = () => {
+   logOutUser()
+      .then(() => console.log('User signed out'))
+      .catch((error) => console.error('Sign out error', error));
+  };
+    
     return (
         <div>
             <div className="navbar bg-base-100 shadow-sm">
@@ -36,10 +46,16 @@ const Header = () => {
                         </ul>
                         </div>
 
-                        <div className="navbar-end">
-                            <NavLink className="btn" to="/login">Login</NavLink>
-                            <NavLink className="btn" to="/register">Register</NavLink>
-                    </div>
+                   <div className="navbar-end space-x-2">
+      {user ? (
+        <button className="btn" onClick={handleLogout} >Logout</button>
+      ) : (
+        <>
+          <NavLink className="btn" to="/login">Login</NavLink>
+          <NavLink className="btn" to="/register">Register</NavLink>
+        </>
+      )}
+    </div>
                 </div>
         </div>
     );
