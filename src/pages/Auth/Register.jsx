@@ -1,6 +1,7 @@
 import React, { useState, use} from 'react';
 import { AuthContext } from '../../Contexts/AuthContext';
 import Swal from 'sweetalert2';
+import { useNavigate } from 'react-router';
 
 
 
@@ -17,6 +18,7 @@ const Register = () => {
   };
 
  const {createUser} = use(AuthContext);
+ const navigate = useNavigate();
 
   const handleRegister = (e) => {
     e.preventDefault();
@@ -63,7 +65,9 @@ const Register = () => {
                     timer: 2000
                   });
 
-                  form.reset();
+                  // form.reset();
+
+                  navigate('/login')
               }
               
             })

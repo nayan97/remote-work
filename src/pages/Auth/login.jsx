@@ -1,8 +1,10 @@
 import React, { use, useState} from 'react';
 import { AuthContext } from '../../Contexts/AuthContext';
+import { useNavigate } from 'react-router';
 
 const Login = () => {
-  const {loginUser} = use(AuthContext)
+  const {loginUser} = use(AuthContext);
+   const navigate = useNavigate();
 
   const [form, setForm] = useState({
     email: '',
@@ -40,13 +42,10 @@ const Login = () => {
           })
 
           .then(res => res.json())
-                      .then(data =>{
-                        if(data.insertedId){
-                    
-                          console.log("loged");
-                            form.reset();
-                        }
-                      })
+              .then(data =>{
+                  console.log(data);
+                    navigate('/')
+              })
      })
      .catch((error) => {
           console.log(error)

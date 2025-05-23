@@ -9,6 +9,7 @@ import Home from '../pages/Home/Home';
 import Login from '../pages/Auth/login';
 import Register from '../pages/Auth/Register';
 import Addtask from '../pages/Addtask/Addtask';
+import PrivateRoutes from './PrivateRoutes';
 
 export const router = createBrowserRouter([
   {
@@ -31,7 +32,10 @@ export const router = createBrowserRouter([
       },
       {
         path: "addtask",
-        Component: Addtask
+        // Component: Addtask
+        element: <PrivateRoutes>
+              <Addtask></Addtask>
+          </PrivateRoutes>
       }
     ]
   },

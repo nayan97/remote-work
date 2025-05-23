@@ -5,7 +5,7 @@ import { AuthContext } from '../Contexts/AuthContext';
 
 const Header = () => {
     const {user, logOutUser} = use(AuthContext);
-    console.log(user);
+    // console.log(user);
 
       const handleLogout = () => {
    logOutUser()
@@ -40,7 +40,9 @@ const Header = () => {
                     <div className="navbar-center hidden lg:flex">
                         <ul className="menu menu-horizontal px-1">
                             <li><NavLink to="/">Home</NavLink></li>
+                            {user && <>
                             <li><NavLink to="/addtask">Add Task</NavLink></li>
+                            </>}
                             <li><NavLink to="/services">Services</NavLink></li>
                             <li><NavLink to="/contact">Contact</NavLink></li>
                         </ul>
@@ -48,7 +50,7 @@ const Header = () => {
 
                    <div className="navbar-end space-x-2">
       {user ? (
-        <button className="btn" onClick={handleLogout} >Logout</button>
+        <a href='/login' className="btn" onClick={handleLogout} >Logout</a>
       ) : (
         <>
           <NavLink className="btn" to="/login">Login</NavLink>
