@@ -23,15 +23,24 @@ const Register = () => {
     const form = e.target;
     const formData = new FormData(form);
     
-    const {email, password, ...userProfile} = Object.fromEntries(formData.entries())
+    const {email, password, ...restFormData} = Object.fromEntries(formData.entries())
 
 
 
-    console.log('Form submitted:', email, password, userProfile);
+    console.log('Form submitted:', email, password);
 
       createUser(email, password)
         .then(result =>{
-          console.log(result.user);
+          // console.log(result.user);
+
+          const userProfile = {
+                email,
+                ...restFormData,
+
+               creationTime: result.user?.metadata?.creationTime,
+               lastSignInTime:result.user?.metadata?.lastSignInTime,
+          }
+          // console.log(userProfile);
           
           //save user in the db
           fetch('http://localhost:3000/users',{
@@ -44,7 +53,7 @@ const Register = () => {
             .then(res => res.json())
             .then(data =>{
               if(data.insertedId){
-                
+
                 console.log("added");
                 Swal.fire({
                     position: "center",

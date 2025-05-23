@@ -1,7 +1,9 @@
-import React, { useState} from 'react';
+import React, { use, useState} from 'react';
 import { AuthContext } from '../../Contexts/AuthContext';
 
 const Login = () => {
+  const {loginUser} = use(AuthContext)
+
   const [form, setForm] = useState({
     email: '',
     password: '',
@@ -13,8 +15,44 @@ const Login = () => {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    console.log('Login form submitted:', form);
-    // Add your login logic here
+    const form = e.target;
+    const email = form.email.value;
+    const password = form.password.value;
+     console.log(email, password);
+
+     // firebase sign in send
+
+     loginUser(email, password)
+     .then(result => {
+      console.log(result.user)
+          const loginInfo = {
+            email, 
+            lastSignIntime: result.user?.metadata?.lastSignInTime
+          }
+
+          // update last sign in db
+                  fetch('http://localhost:3000/users',{
+            method: 'PATCH',
+            headers: {
+              'content-type': 'application/json'
+            },
+            body: JSON.stringify(loginInfo)
+          })
+
+          .then(res => res.json())
+                      .then(data =>{
+                        if(data.insertedId){
+                    
+                          console.log("loged");
+                            form.reset();
+                        }
+                      })
+     })
+     .catch((error) => {
+          console.log(error)
+            
+      });
+ 
   };
 
   const handleGoogleLogin = () => {
@@ -35,7 +73,7 @@ const Login = () => {
           placeholder="Email"
           value={form.email}
           onChange={handleChange}
-          className="w-full p-2 mb-4 border rounded"
+          className="w-full p-2 mb-4 border rounded input-accent"
           required
         />
 
