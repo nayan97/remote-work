@@ -1,14 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, use } from 'react';
+import { AuthContext } from '../../Contexts/AuthContext';
+import Swal from 'sweetalert2';
+
+
 
 const Addtask = () => {
+    const {user} = use(AuthContext);
+
   const [form, setForm] = useState({
     title: '',
     category: '',
     description: '',
     deadline: '',
     budget: '',
-    userEmail: 'user@example.com',
-    userName: 'John Doe',
+    // userEmail: 'user@example.com',
+    // userName: 'John Doe',
   });
 
   const handleChange = (e) => {
@@ -18,8 +24,45 @@ const Addtask = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('Task Submitted:', form);
+
+      const form = e.target;
+      const formData = new FormData(form);
+    //   const {email, password, ...restFormData} = Object.fromEntries(formData.entries())
+    const taskData = Object.fromEntries(formData.entries())
+    console.log('Task Submitted:', taskData);
+
     // Add your logic here (e.g., send to backend)
+    
+        fetch('http://localhost:3000/tasks',{
+            method: 'POST',
+            headers: {
+              'content-type': 'application/json'
+            },
+            body: JSON.stringify(taskData)
+          })
+            .then(res => res.json())
+            .then(data =>{
+            
+              if(data.insertedId){
+
+                console.log("added");
+                Swal.fire({
+                    position: "center",
+                    icon: "success",
+                    title: "Your work has been saved",
+                    showConfirmButton: false,
+                    timer: 2000
+                  });
+
+                  // form.reset();
+                 
+              }
+              
+            })
+                .catch((error) => {
+                 console.log(error)
+            
+      });
   };
 
   return (
@@ -86,7 +129,7 @@ const Addtask = () => {
                     type="email"
                     name="userEmail"
                     className="input input-accent w-full"
-                    value={form.userEmail}
+                    value={user.email}
                     readOnly
                 />
 
@@ -94,7 +137,7 @@ const Addtask = () => {
                     type="text"
                     name="userName"
                     className="input input-accent w-full"
-                    value={form.userName}
+                    value={user.name}
                     readOnly
                 />
 

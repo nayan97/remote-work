@@ -30,7 +30,7 @@ const AuthProvider = ({ children}) => {
      }, []);
 
         const userInfo = {
-            user,
+           user,
            createUser,
            loginUser,
            logOutUser

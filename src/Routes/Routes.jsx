@@ -18,7 +18,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index:true,
-        path:"/",
+        loader: ()=> fetch('http://localhost:3000/tasks'),
         Component: Home
       },
       {

@@ -1,6 +1,11 @@
 import React from 'react';
+import FeaturedTask from '../../components/FeaturedTask';
+import { useLoaderData } from 'react-router';
 
 const Home = () => {
+    const tasks = useLoaderData();
+    // console.log(tasks);
+    
     return (
         <div>
             <div className="hero bg-base-200 min-h-screen">
@@ -19,6 +24,12 @@ const Home = () => {
                     </div>
                 </div>
             </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
+                {
+                    tasks.map(task => <FeaturedTask key={task._id}  task={task}></FeaturedTask>)
+                }
+            </div>
+        
         </div>
     );
 };

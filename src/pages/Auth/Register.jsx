@@ -26,9 +26,7 @@ const Register = () => {
     const formData = new FormData(form);
     
     const {email, password, ...restFormData} = Object.fromEntries(formData.entries())
-
-
-
+    
     console.log('Form submitted:', email, password);
 
       createUser(email, password)
