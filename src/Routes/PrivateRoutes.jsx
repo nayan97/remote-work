@@ -3,8 +3,10 @@ import { AuthContext } from '../Contexts/AuthContext';
 import { Navigate } from 'react-router';
 
 const PrivateRoutes = ({children}) => {
-    const {user} = use(AuthContext);
-
+    const {user, userLoding} = use(AuthContext);
+    if(userLoding){
+        return <h1>Loading.............</h1>
+    }
     if(!user){
          return <Navigate to="/login"></Navigate>
     }

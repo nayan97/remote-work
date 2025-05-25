@@ -1,13 +1,14 @@
 import React from 'react';
 
 const FeaturedTask = ({task}) => {
-    const {title} = task;
+    const {title, category} = task;
     // console.log(task);
     
     return (
         <div>
             <div className="card w-96 bg-base-100 shadow-md">
                 <div className="card-body">
+
                     <div className="flex items-start gap-4">
                     <img
                         src=""
@@ -19,7 +20,7 @@ const FeaturedTask = ({task}) => {
                         {title}
                         </h2>
                         <p className="text-sm text-primary hover:underline cursor-pointer">
-                        APInter
+                        {category}
                         </p>
                     </div>
                     </div>
@@ -78,6 +79,11 @@ const FeaturedTask = ({task}) => {
                         />
                     </svg>
                     3 Proposals
+                    </div>
+                    <div className="join join-vertical">
+                        <button className="btn join-item">Button</button>
+                        <button className="btn join-item">Button</button>
+                        <button className="btn join-item">Button</button>
                     </div>
                 </div>
             </div>   

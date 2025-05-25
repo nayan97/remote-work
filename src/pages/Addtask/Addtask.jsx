@@ -1,11 +1,14 @@
-import React, { useState, use } from 'react';
+import React, { useState, use, useRef } from 'react';
 import { AuthContext } from '../../Contexts/AuthContext';
 import Swal from 'sweetalert2';
+import { Link } from 'react-router';
 
 
 
 const Addtask = () => {
     const {user} = use(AuthContext);
+      const formRef = useRef(null);
+   
 
   const [form, setForm] = useState({
     title: '',
@@ -24,6 +27,7 @@ const Addtask = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+     const forms = formRef.current;
 
       const form = e.target;
       const formData = new FormData(form);
@@ -54,7 +58,7 @@ const Addtask = () => {
                     timer: 2000
                   });
 
-                  // form.reset();
+                  forms.reset();
                  
               }
               
@@ -70,8 +74,9 @@ const Addtask = () => {
     <>
         <div>
             <form onSubmit={handleSubmit} className="max-w-5xl mx-auto bg-white p-6 py-9 rounded shadow space-y-4">
-                <div className="text-3xl font-semibold pb-4">
+                <div className="text-3xl font-semibold pb-4 flex justify-between">
                     <h2>Add a new task here</h2>
+                   <Link to="/alltask" className="btn btn-accent">View All Tasks</Link>
                 </div>
                 <input
                     type="text"

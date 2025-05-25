@@ -4,7 +4,8 @@ import { useNavigate } from 'react-router';
 
 const Login = () => {
   const {loginUser} = use(AuthContext);
-   const navigate = useNavigate();
+  //  const navigate = useNavigate();
+     const navigate = useNavigate();
 
   const [form, setForm] = useState({
     email: '',
@@ -20,20 +21,20 @@ const Login = () => {
     const form = e.target;
     const email = form.email.value;
     const password = form.password.value;
-     console.log(email, password);
+    //  console.log(email, password);
 
      // firebase sign in send
 
      loginUser(email, password)
      .then(result => {
-      console.log(result.user)
+      // console.log(result.user)
           const loginInfo = {
             email, 
             lastSignIntime: result.user?.metadata?.lastSignInTime
           }
 
           // update last sign in db
-                  fetch('http://localhost:3000/users',{
+                  fetch('https://server-side-xi-six.vercel.app/users',{
             method: 'PATCH',
             headers: {
               'content-type': 'application/json'
@@ -88,7 +89,7 @@ const Login = () => {
 
         <button
           type="submit"
-          className="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700"
+          className="w-full btn btn-success text-white p-2 rounded hover:bg-white hover:text-black"
         >
           Login
         </button>

@@ -54,7 +54,7 @@ const Header = () => {
       ) : (
         <>
           <NavLink className="btn" to="/login">Login</NavLink>
-          <NavLink className="btn" to="/register">Register</NavLink>
+          <NavLink className="btn btn-success text-white" to="/register">Register</NavLink>
         </>
       )}
     </div>

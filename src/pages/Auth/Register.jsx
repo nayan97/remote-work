@@ -130,7 +130,7 @@ const Register = () => {
 
         <button
           type="submit"
-          className="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700"
+          className="w-full btn btn-success text-white p-2 rounded hover:bg-white hover:text-black"
         >
           Register
         </button>

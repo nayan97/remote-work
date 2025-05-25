@@ -9,6 +9,8 @@ import Home from '../pages/Home/Home';
 import Login from '../pages/Auth/login';
 import Register from '../pages/Auth/Register';
 import Addtask from '../pages/Addtask/Addtask';
+import Alltask from '../pages/Alltask/Alltask';
+import TaskDetail from '../pages/TaskDetail/TaskDetail';
 import PrivateRoutes from './PrivateRoutes';
 
 export const router = createBrowserRouter([
@@ -18,7 +20,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index:true,
-        loader: ()=> fetch('http://localhost:3000/tasks'),
+        loader: ()=> fetch('https://server-side-xi-six.vercel.app/tasks'),
         Component: Home
       },
       {
@@ -30,12 +32,37 @@ export const router = createBrowserRouter([
         path: "register",
         Component: Register
       },
+      // {
+      //   path: "alltask",
+      //      loader: ()=> fetch('https://server-side-xi-six.vercel.app/tasks'),
+      //     Component: Alltask
+      // },
       {
         path: "addtask",
-        // Component: Addtask
-        element: <PrivateRoutes>
-              <Addtask></Addtask>
+        element: (
+          <PrivateRoutes>
+            <Addtask />
           </PrivateRoutes>
+        ),
+      }
+      ,
+      {
+        path: "alltask",
+        loader: () => fetch("https://server-side-xi-six.vercel.app/tasks"),
+        element: (
+          <PrivateRoutes>
+            <Alltask />
+          </PrivateRoutes>
+        ),
+      },
+           {
+        path: "taskdetail",
+        loader: () => fetch("https://server-side-xi-six.vercel.app/tasks"),
+        element: (
+          <PrivateRoutes>
+            <TaskDetail />
+          </PrivateRoutes>
+        ),
       }
     ]
   },

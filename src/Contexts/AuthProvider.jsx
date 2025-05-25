@@ -5,24 +5,27 @@ import { auth } from '../firebase/firebase.init'
 
 const AuthProvider = ({ children}) => {
     const [user, setUser] = useState(null);
-
+    const [userLoding, setUserLoding] = useState(true);
     const createUser = (email, password) => {
         return createUserWithEmailAndPassword(auth, email, password)
     }
 
     const loginUser = (email, password) => {
+        setUserLoding(true);
         return signInWithEmailAndPassword(auth, email, password)
     }
 
     // signOut code
 
     const logOutUser = () =>{
+        setUserLoding(true);
         return signOut(auth);
     }
 
     useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-        console.log(currentUser);
+        // console.log(currentUser);
+        setUserLoding(false);
             setUser(currentUser)
         });
 
@@ -31,6 +34,8 @@ const AuthProvider = ({ children}) => {
 
         const userInfo = {
            user,
+           userLoding,
+           setUserLoding,
            createUser,
            loginUser,
            logOutUser

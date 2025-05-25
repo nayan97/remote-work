@@ -1,0 +1,70 @@
+import React from 'react';
+import Swal from 'sweetalert2';
+
+
+const Tasktable = ({task}) => {
+     const {_id, title, category,budget} = task;
+  
+     const handleDelete = (_id) =>{
+        console.log(_id);
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+            }).then((result) => {
+            if (result.isConfirmed) {
+
+                fetch(`https://server-side-xi-six.vercel.app/tasks/${_id}`,{
+                    method: 'DELETE'
+                })
+                .then(res =>res.json())
+                .then(data =>{
+                    
+                    if(data.deletedCount){
+                        Swal.fire({
+                                title: "Deleted!",
+                                text: "Your file has been deleted.",
+                                icon: "success"
+                        });
+                    }
+                })
+      
+            }
+            });
+                    
+
+     }
+    return (
+        <>
+              <tr>
+                                <td>
+                                <div className="flex items-center gap-3">
+                                    <div className="avatar">
+                                    <div className="mask mask-squircle h-12 w-12">
+                                        <img
+                                        src="https://img.daisyui.com/images/profile/demo/2@94.webp"
+                                        alt="Avatar Tailwind CSS Component" />
+                                    </div>
+                                    </div>
+                                    <div>
+                                    <div className="font-bold">{title}</div>
+                                    </div>
+                                </div>
+                                </td>
+                                <td>${budget}</td>
+                                <td>{category}</td>
+                                <th>
+                                <button className="btn btn-accent btn-sm mx-1">Edit</button>
+                                <button onClick={ () => handleDelete(_id)} className="btn btn-error btn-sm mx-1">Delete</button>
+                                <button className="btn btn-accent btn-sm mx-1">Update</button>
+                                </th>
+                            </tr>
+        </>
+    );
+};
+
+export default Tasktable;
