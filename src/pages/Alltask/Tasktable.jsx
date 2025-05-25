@@ -1,6 +1,6 @@
 import React from 'react';
 import Swal from 'sweetalert2';
-
+import { Link } from 'react-router';
 
 const Tasktable = ({task}) => {
      const {_id, title, category,budget} = task;
@@ -58,9 +58,10 @@ const Tasktable = ({task}) => {
                                 <td>${budget}</td>
                                 <td>{category}</td>
                                 <th>
-                                <button className="btn btn-accent btn-sm mx-1">Edit</button>
+                                  <Link to={`/update/${_id}`}>
+                                     <button className="btn btn-warning btn-sm mx-1">Edit</button></Link>
                                 <button onClick={ () => handleDelete(_id)} className="btn btn-error btn-sm mx-1">Delete</button>
-                                <button className="btn btn-accent btn-sm mx-1">Update</button>
+                        
                                 </th>
                             </tr>
         </>

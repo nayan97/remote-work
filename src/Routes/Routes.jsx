@@ -12,6 +12,7 @@ import Addtask from '../pages/Addtask/Addtask';
 import Alltask from '../pages/Alltask/Alltask';
 import TaskDetail from '../pages/TaskDetail/TaskDetail';
 import PrivateRoutes from './PrivateRoutes';
+import UpdateTask from '../pages/UpdateTask/UpdateTask';
 
 export const router = createBrowserRouter([
   {
@@ -56,11 +57,21 @@ export const router = createBrowserRouter([
         ),
       },
            {
-        path: "taskdetail",
-        loader: () => fetch("https://server-side-xi-six.vercel.app/tasks"),
+        path: "tasks/:id",
+        loader: ({params}) => fetch(`https://server-side-xi-six.vercel.app/tasks/${params.id}`),
         element: (
           <PrivateRoutes>
             <TaskDetail />
+          </PrivateRoutes>
+        ),
+      },
+
+        {
+        path: "update/:id",
+        loader: ({params}) => fetch(`https://server-side-xi-six.vercel.app/tasks/${params.id}`),
+        element: (
+          <PrivateRoutes>
+            <UpdateTask />
           </PrivateRoutes>
         ),
       }

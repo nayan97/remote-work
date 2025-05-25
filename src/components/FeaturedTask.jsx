@@ -1,7 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router';
 
 const FeaturedTask = ({task}) => {
-    const {title, category} = task;
+    const {_id, title, category} = task;
     // console.log(task);
     
     return (
@@ -81,9 +82,9 @@ const FeaturedTask = ({task}) => {
                     3 Proposals
                     </div>
                     <div className="join join-vertical">
-                        <button className="btn join-item">Button</button>
-                        <button className="btn join-item">Button</button>
-                        <button className="btn join-item">Button</button>
+                        <Link to={`/tasks/${_id}`}>
+                          <button className="btn btn-success text-white join-item w-full">Button</button></Link>
+                      
                     </div>
                 </div>
             </div>   

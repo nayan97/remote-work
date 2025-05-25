@@ -1,0 +1,97 @@
+import React from 'react';
+import { useLoaderData } from 'react-router';
+
+
+const UpdateTask = () => {
+      const task = useLoaderData();
+    console.log(task);
+
+
+    const handleUpdateSubmit = async (e) => {
+        e.preventDefault();
+
+        };
+
+
+
+    return (
+        <div>
+        <form onSubmit={handleUpdateSubmit} className="max-w-5xl mx-auto bg-white p-6 py-9 rounded shadow space-y-4">
+            <div className="text-3xl font-semibold pb-4 flex justify-between">
+            <h2>Update Task</h2>
+            {/* <Link to="/alltask" className="btn btn-accent">View All Tasks</Link> */}
+            </div>
+
+            <input
+            type="text"
+            name="title"
+            placeholder="Task Title"
+            className="input input-accent w-full"
+            defaultValue={task.title}
+            required
+            />
+
+            <select
+            name="category"
+            className="input input-accent w-full"
+            defaultValue={task.category}
+            required
+            >
+            <option defaultValue="" disabled>Select Category</option>
+            <option defaultValue="Web Development">Web Development</option>
+            <option defaultValue="Design">Design</option>
+            <option defaultValue="Writing">Writing</option>
+            <option defaultValue="Marketing">Marketing</option>
+            </select>
+
+            <textarea
+            name="description"
+            placeholder="Describe the task"
+            className="textarea textarea-accent w-full"
+            rows="4"
+            defaultValue={task.description}
+            required
+            />
+
+            <input
+            type="date"
+            name="deadline"
+            className="input input-accent w-full"
+            defaultValue={task.deadline}
+            required
+            />
+
+            <input
+            type="number"
+            name="budget"
+            placeholder="Budget"
+            className="input input-accent w-full"
+            defaultValue={task.budget}
+            required
+            />
+{/* 
+            <input
+            type="email"
+            name="userEmail"
+            className="input input-accent w-full"
+            defaultValue={user.email}
+            readOnly
+            />
+
+            <input
+            type="text"
+            name="userName"
+            className="input input-accent w-full"
+            defaultValue={user.name}
+            readOnly
+            /> */}
+
+            <button type="submit" className="btn btn-accent w-full">Update Task</button>
+        </form>
+        </div>
+
+
+    );
+};
+
+export default UpdateTask;
