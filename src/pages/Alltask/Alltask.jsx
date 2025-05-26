@@ -1,10 +1,11 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { useLoaderData } from 'react-router';
 import Tasktable from '../../pages/Alltask/Tasktable';
 
 
 const Alltask = () => {
-    const tasks = useLoaderData();
+    const initailTasks = useLoaderData();
+    const [tasks, setTasks] = useState(initailTasks);
     return (
         <div>
        <div className="overflow-x-auto">
@@ -20,7 +21,11 @@ const Alltask = () => {
                 </thead>
                 <tbody>
                 {
-                    tasks.map(task => <Tasktable key={task._id}  task={task}>
+                    tasks.map(task => <Tasktable 
+                    key={task._id} 
+                    tasks ={tasks} 
+                    setTasks ={setTasks}
+                    task={task}>
                          
                     </Tasktable>)
                 }

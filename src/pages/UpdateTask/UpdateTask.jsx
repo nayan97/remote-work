@@ -1,17 +1,50 @@
-import React from 'react';
-import { useLoaderData } from 'react-router';
+import React, {use} from 'react';
+import { useLoaderData, Link } from 'react-router';
+import { AuthContext } from '../../Contexts/AuthContext';
+import Swal from 'sweetalert2';
+
 
 
 const UpdateTask = () => {
+      const {user} = use(AuthContext);
       const task = useLoaderData();
-    console.log(task);
+    // console.log(task._id);
 
 
     const handleUpdateSubmit = async (e) => {
         e.preventDefault();
 
-        };
+           const form = e.target;
+           const formData = new FormData(form);
+           const updateTaskData = Object.fromEntries(formData.entries())
+           console.log(updateTaskData);
 
+        // send updated task into db
+              fetch(`https://server-side-xi-six.vercel.app/tasks/${task._id}`,{
+                            method: 'PUT',
+                            headers: {
+                            'content-type': 'application/json'
+                            },
+                            body: JSON.stringify(updateTaskData)
+                        })
+                        .then(res =>res.json())
+                        .then(data =>{
+                            
+                            if(data.modifiedCount){
+                
+                                console.log("added");
+                                Swal.fire({
+                                    position: "center",
+                                    icon: "success",
+                                    title: "Your Task has been updated",
+                                    showConfirmButton: false,
+                                    timer: 2000
+                                    });
+                                    
+                                }
+                    
+                        })
+    }
 
 
     return (
@@ -19,7 +52,7 @@ const UpdateTask = () => {
         <form onSubmit={handleUpdateSubmit} className="max-w-5xl mx-auto bg-white p-6 py-9 rounded shadow space-y-4">
             <div className="text-3xl font-semibold pb-4 flex justify-between">
             <h2>Update Task</h2>
-            {/* <Link to="/alltask" className="btn btn-accent">View All Tasks</Link> */}
+            <Link to="/alltask" className="btn btn-accent">View All Tasks</Link>
             </div>
 
             <input
@@ -69,7 +102,7 @@ const UpdateTask = () => {
             defaultValue={task.budget}
             required
             />
-{/* 
+
             <input
             type="email"
             name="userEmail"
@@ -84,7 +117,7 @@ const UpdateTask = () => {
             className="input input-accent w-full"
             defaultValue={user.name}
             readOnly
-            /> */}
+            />
 
             <button type="submit" className="btn btn-accent w-full">Update Task</button>
         </form>

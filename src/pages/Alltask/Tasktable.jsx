@@ -2,7 +2,7 @@ import React from 'react';
 import Swal from 'sweetalert2';
 import { Link } from 'react-router';
 
-const Tasktable = ({task}) => {
+const Tasktable = ({task, tasks, setTasks}) => {
      const {_id, title, category,budget} = task;
   
      const handleDelete = (_id) =>{
@@ -30,6 +30,9 @@ const Tasktable = ({task}) => {
                                 text: "Your file has been deleted.",
                                 icon: "success"
                         });
+                        // remove the tasks from state
+                        const remainingTasks = tasks.filter(tak => tak._id !== _id);
+                        setTasks(remainingTasks);
                     }
                 })
       

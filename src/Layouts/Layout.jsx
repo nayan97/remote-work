@@ -8,7 +8,7 @@ const Layout = () => {
     return (
         <div>
             <Header></Header>
-            <div className="w-7xl mx-auto">
+            <div className="w-4xl lg:w-7xl mx-auto">
                <Outlet></Outlet>
             </div>
             <Footer></Footer>
