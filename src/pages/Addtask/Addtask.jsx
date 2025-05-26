@@ -37,7 +37,7 @@ const Addtask = () => {
 
     // Add your logic here (e.g., send to backend)
     
-        fetch('http://localhost:3000/tasks',{
+        fetch('https://server-side-xi-six.vercel.app/tasks',{
             method: 'POST',
             headers: {
               'content-type': 'application/json'
@@ -76,7 +76,7 @@ const Addtask = () => {
             <form onSubmit={handleSubmit} className="max-w-5xl mx-auto bg-white p-6 py-9 rounded shadow space-y-4">
                 <div className="text-3xl font-semibold pb-4 flex justify-between">
                     <h2>Add a new task here</h2>
-                   <Link to="/alltask" className="btn btn-accent">View All Tasks</Link>
+                   <Link to="/mytask" className="btn btn-accent">View All Tasks</Link>
                 </div>
                 <input
                     type="text"

@@ -2,71 +2,91 @@ import React from 'react';
 import Swal from 'sweetalert2';
 import { Link } from 'react-router';
 
-const Tasktable = ({task, tasks, setTasks}) => {
-     const {_id, title, category,budget} = task;
+const Tasktable = ({task}) => {
+     const {_id, title, category} = task;
   
-     const handleDelete = (_id) =>{
-        console.log(_id);
-        Swal.fire({
-            title: "Are you sure?",
-            text: "You won't be able to revert this!",
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonColor: "#3085d6",
-            cancelButtonColor: "#d33",
-            confirmButtonText: "Yes, delete it!"
-            }).then((result) => {
-            if (result.isConfirmed) {
-
-                fetch(`https://server-side-xi-six.vercel.app/tasks/${_id}`,{
-                    method: 'DELETE'
-                })
-                .then(res =>res.json())
-                .then(data =>{
-                    
-                    if(data.deletedCount){
-                        Swal.fire({
-                                title: "Deleted!",
-                                text: "Your file has been deleted.",
-                                icon: "success"
-                        });
-                        // remove the tasks from state
-                        const remainingTasks = tasks.filter(tak => tak._id !== _id);
-                        setTasks(remainingTasks);
-                    }
-                })
-      
-            }
-            });
-                    
-
-     }
+  
     return (
         <>
-              <tr>
-                                <td>
-                                <div className="flex items-center gap-3">
-                                    <div className="avatar">
-                                    <div className="mask mask-squircle h-12 w-12">
-                                        <img
-                                        src="https://img.daisyui.com/images/profile/demo/2@94.webp"
-                                        alt="Avatar Tailwind CSS Component" />
-                                    </div>
-                                    </div>
-                                    <div>
-                                    <div className="font-bold">{title}</div>
-                                    </div>
-                                </div>
-                                </td>
-                                <td>${budget}</td>
-                                <td>{category}</td>
-                                <th>
-                                  <Link to={`/update/${_id}`}>
-                                     <button className="btn btn-warning btn-sm mx-1">Edit</button></Link>
-                                <button onClick={ () => handleDelete(_id)} className="btn btn-error btn-sm mx-1">Delete</button>
-                        
-                                </th>
-                            </tr>
+           <div>
+            <div className="card w-96 bg-base-100 shadow-md">
+                <div className="card-body">
+
+                    <div className="flex items-start gap-4">
+     
+                    <div>
+                        <h2 className="card-title text-base font-semibold">
+                        {title}
+                        </h2>
+                        <p className="text-sm text-primary hover:underline cursor-pointer">
+                        {category}
+                        </p>
+                    </div>
+                    </div>
+
+                    <div className="flex gap-4 text-sm text-gray-500 mt-2">
+                    <div className="flex items-center gap-1">
+                        <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="h-4 w-4"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        >
+                        <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M17.657 16.657L13.414 12l4.243-4.243m-1.414-1.414L12 10.586 7.757 6.343m0 11.314L12 13.414l4.243 4.243"
+                        />
+                        </svg>
+                        Miami
+                    </div>
+
+                    <div className="flex items-center gap-1">
+                        <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="h-4 w-4"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        >
+                        <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M8 7V3m8 4V3m-9 8h10m-6 4h2"
+                        />
+                        </svg>
+                        Posted 3 years ago
+                    </div>
+                    </div>
+
+                    <div className="text-sm text-gray-500 mt-2">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="inline h-4 w-4 mr-1"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                    >
+                        <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M14.752 11.168l-3.197-2.132a1.5 1.5 0 00-2.302 1.264v4.4a1.5 1.5 0 002.302 1.264l3.197-2.132a1.5 1.5 0 000-2.664z"
+                        />
+                    </svg>
+                    3 Proposals
+                    </div>
+                    <div className="join join-vertical">
+                        <Link to={`/tasks/${_id}`}>
+                          <button className="btn btn-success text-white join-item w-full">Button</button></Link>
+                      
+                    </div>
+                </div>
+            </div>   
+          </div>
         </>
     );
 };

@@ -1,6 +1,7 @@
 import React, {use} from 'react';
 import { NavLink } from 'react-router';
 import { AuthContext } from '../Contexts/AuthContext';
+import ThemeToggle from './ThemeToggle';
 
 
 const Header = () => {
@@ -28,7 +29,7 @@ const Header = () => {
                             {user && <>
                             <li><NavLink to="/addtask">Add Task</NavLink></li>
                             </>}
-                            <li><NavLink to="/services">Services</NavLink></li>
+                            <li><NavLink to="/alltask">Browse Tasks</NavLink></li>
                             <li><NavLink to="/contact">Contact</NavLink></li>
                     </ul>
                     </div>
@@ -40,21 +41,23 @@ const Header = () => {
                             {user && <>
                             <li><NavLink to="/addtask">Add Task</NavLink></li>
                             </>}
-                            <li><NavLink to="/services">Services</NavLink></li>
+                            <li><NavLink to="/alltask">Browse Tasks</NavLink></li>
                             <li><NavLink to="/contact">Contact</NavLink></li>
                         </ul>
                         </div>
 
                    <div className="navbar-end space-x-2">
-      {user ? (
-        <a href='/login' className="btn" onClick={handleLogout} >Logout</a>
-      ) : (
-        <>
-          <NavLink className="btn" to="/login">Login</NavLink>
-          <NavLink className="btn btn-success text-white" to="/register">Register</NavLink>
-        </>
-      )}
-    </div>
+                
+                        <ThemeToggle></ThemeToggle>
+                      {user ? (
+                        <a href='/login' className="btn" onClick={handleLogout} >Logout</a>
+                      ) : (
+                        <>
+                          <NavLink className="btn" to="/login">Login</NavLink>
+                          <NavLink className="btn btn-success text-white" to="/register">Register</NavLink>
+                        </>
+                      )}
+                    </div>
                 </div>
         </div>
     );

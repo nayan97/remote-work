@@ -14,7 +14,9 @@ import TaskDetail from '../pages/TaskDetail/TaskDetail';
 import PrivateRoutes from './PrivateRoutes';
 import UpdateTask from '../pages/UpdateTask/UpdateTask';
 import Spiner from '../components/Spiner/Spiner';
-import ErrorPage from '../pages/ErrorPage/ErrorPage'
+import ErrorPage from '../pages/ErrorPage/ErrorPage';
+import MyTask from '../pages/MyTask/MyTask';
+
 
 export const router = createBrowserRouter([
   {
@@ -37,7 +39,12 @@ export const router = createBrowserRouter([
         path: "register",
         Component: Register
       },
-
+   
+      {
+        path: "alltask",
+          loader: ()=> fetch('https://server-side-xi-six.vercel.app/tasks'),
+        Component: Alltask
+      },
       {
         path: "addtask",
         element: (
@@ -48,11 +55,11 @@ export const router = createBrowserRouter([
       }
       ,
       {
-        path: "alltask",
+        path: "mytask",
         loader: () => fetch("https://server-side-xi-six.vercel.app/tasks"),
         element: (
           <PrivateRoutes>
-            <Alltask />
+            <MyTask />
           </PrivateRoutes>
         ),
       },
