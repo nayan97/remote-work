@@ -13,11 +13,15 @@ import Alltask from '../pages/Alltask/Alltask';
 import TaskDetail from '../pages/TaskDetail/TaskDetail';
 import PrivateRoutes from './PrivateRoutes';
 import UpdateTask from '../pages/UpdateTask/UpdateTask';
+import Spiner from '../components/Spiner/Spiner';
+import ErrorPage from '../pages/ErrorPage/ErrorPage'
 
 export const router = createBrowserRouter([
   {
     path: "/",
     Component: Layout,
+     hydrateFallbackElement: <Spiner /> ,
+      errorElement: <ErrorPage></ErrorPage>,
     children: [
       {
         index:true,
@@ -33,11 +37,7 @@ export const router = createBrowserRouter([
         path: "register",
         Component: Register
       },
-      // {
-      //   path: "alltask",
-      //      loader: ()=> fetch('https://server-side-xi-six.vercel.app/tasks'),
-      //     Component: Alltask
-      // },
+
       {
         path: "addtask",
         element: (

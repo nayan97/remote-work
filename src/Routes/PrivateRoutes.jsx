@@ -1,11 +1,12 @@
 import React, { use } from 'react';
 import { AuthContext } from '../Contexts/AuthContext';
 import { Navigate } from 'react-router';
+import Spiner from '../components/Spiner/Spiner';
 
 const PrivateRoutes = ({children}) => {
     const {user, userLoding} = use(AuthContext);
     if(userLoding){
-        return <h1>Loading.............</h1>
+        return <Spiner></Spiner>
     }
     if(!user){
          return <Navigate to="/login"></Navigate>

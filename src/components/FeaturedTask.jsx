@@ -11,11 +11,7 @@ const FeaturedTask = ({task}) => {
                 <div className="card-body">
 
                     <div className="flex items-start gap-4">
-                    <img
-                        src=""
-                        alt="Logo"
-                        className="w-10 h-10 rounded-full"
-                    />
+     
                     <div>
                         <h2 className="card-title text-base font-semibold">
                         {title}
