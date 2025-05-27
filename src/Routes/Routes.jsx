@@ -27,7 +27,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index:true,
-        loader: ()=> fetch('https://server-side-xi-six.vercel.app/tasks'),
+        loader: ()=> fetch('https://server-side-xi-six.vercel.app/tasks?limit=6'),
         Component: Home
       },
       {

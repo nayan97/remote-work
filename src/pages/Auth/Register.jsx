@@ -17,7 +17,7 @@ const Register = () => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
- const {createUser} = use(AuthContext);
+ const {createUser, updateUserProfile} = use(AuthContext);
  const navigate = useNavigate();
 
   const handleRegister = (e) => {
@@ -27,12 +27,13 @@ const Register = () => {
     
     const {email, password, ...restFormData} = Object.fromEntries(formData.entries())
     
-    console.log('Form submitted:', email, password);
+    // console.log('Form submitted:');
 
       createUser(email, password)
         .then(result =>{
           // console.log(result.user);
-
+         updateUserProfile(form.name.value, form.photoURL.value);
+         console.log(form.name);
           const userProfile = {
                 email,
                 ...restFormData,
@@ -43,7 +44,7 @@ const Register = () => {
           // console.log(userProfile);
           
           //save user in the db
-          fetch('http://localhost:3000/users',{
+          fetch('https://server-side-xi-six.vercel.app/users',{
             method: 'POST',
             headers: {
               'content-type': 'application/json'
@@ -65,7 +66,7 @@ const Register = () => {
 
                   // form.reset();
 
-                  navigate('/login')
+                  navigate('/')
               }
               
             })

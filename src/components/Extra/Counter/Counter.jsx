@@ -13,7 +13,7 @@ const Counter = () => {
                 <div className="bg-[#f3f3f3] p-10 rounded-2xl">
                      {/* <img src={review} alt="" /> */}
                      <h1 className='text-4xl font-bold py-4'>
-                       <CountUp start={0} end={299} delay={1.5}>
+                       <CountUp start={0} end={299} enableScrollSpy={true} scrollSpyDelay={500}>
                         {({ countUpRef }) => (
                             <div>
                             <span ref={countUpRef} />
@@ -26,7 +26,7 @@ const Counter = () => {
                         <div className="bg-[#f3f3f3] p-10 rounded-2xl">
                     {/* <img src={total} alt="" /> */}
                     <h1 className='text-4xl font-bold py-4'>
-                       <CountUp start={0} end={220} delay={1.5}>
+                       <CountUp start={0} end={220} enableScrollSpy={true} scrollSpyDelay={500}>
                         {({ countUpRef }) => (
                             <div>
                             <span ref={countUpRef} />
@@ -39,7 +39,7 @@ const Counter = () => {
                 <div className="bg-[#f3f3f3] p-10 rounded-2xl">
                      {/* <img src={caseFace} alt="" /> */}
                      <h1 className='text-4xl font-bold py-4'>
-                       <CountUp start={0} end={349} delay={1.5}>
+                       <CountUp start={0} end={349} enableScrollSpy={true} scrollSpyDelay={500}>
                         {({ countUpRef }) => (
                             <div>
                             <span ref={countUpRef} />
@@ -52,7 +52,7 @@ const Counter = () => {
                 <div className="bg-[#f3f3f3] p-10 rounded-2xl">
                    {/* <img src={stuff} alt="" /> */}
                    <h1 className='text-4xl font-bold py-4'>
-                       <CountUp start={0} end={229} delay={1.5}>
+                       <CountUp start={0} end={229} enableScrollSpy={true} scrollSpyDelay={500}>
                         {({ countUpRef }) => (
                             <div>
                             <span ref={countUpRef} />

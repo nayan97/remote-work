@@ -115,7 +115,7 @@ const UpdateTask = () => {
             type="text"
             name="userName"
             className="input input-accent w-full"
-            defaultValue={user.name}
+            defaultValue={user.displayName}
             readOnly
             />
 

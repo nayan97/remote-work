@@ -28,6 +28,7 @@ const Header = () => {
                              <li><NavLink to="/">Home</NavLink></li>
                             {user && <>
                             <li><NavLink to="/addtask">Add Task</NavLink></li>
+                            <li><NavLink to="/mytask">My Tasks</NavLink></li>
                             </>}
                             <li><NavLink to="/alltask">Browse Tasks</NavLink></li>
                             <li><NavLink to="/contact">Contact</NavLink></li>
@@ -40,6 +41,7 @@ const Header = () => {
                             <li><NavLink to="/">Home</NavLink></li>
                             {user && <>
                             <li><NavLink to="/addtask">Add Task</NavLink></li>
+                            <li><NavLink to="/mytask">My Tasks</NavLink></li>
                             </>}
                             <li><NavLink to="/alltask">Browse Tasks</NavLink></li>
                             <li><NavLink to="/contact">Contact</NavLink></li>
@@ -50,7 +52,31 @@ const Header = () => {
                 
                         <ThemeToggle></ThemeToggle>
                       {user ? (
-                        <a href='/login' className="btn" onClick={handleLogout} >Logout</a>
+                        <> <div className="dropdown dropdown-end">
+                                <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
+                                  <div className="w-10 rounded-full">
+                                    <img src={user.photoURL}/>
+                                  </div>
+                                </div>
+                                <ul
+                                  tabIndex={0}
+                                  className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+                                  <li>
+                                    <a className="justify-between">
+                                    {user.displayName}
+                                    </a>
+                                  </li>
+                                       <li>
+                                    <a className="justify-between">
+                                    {user.email}
+                                    </a>
+                                  </li>
+                                  <li><a>Settings</a></li>
+                                  <li> <a href='/login' className="" onClick={handleLogout} >Logout</a></li>
+                                </ul>
+                              </div>
+                       
+                        </>
                       ) : (
                         <>
                           <NavLink className="btn" to="/login">Login</NavLink>

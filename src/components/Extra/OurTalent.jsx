@@ -92,7 +92,7 @@ const OurTalent = () => {
 return (
 <>
              <div className="text-4xl font-bold text-center pt-12">
-                <h1>Our World Best Tanent</h1>
+                <h1>Our World Best Talent</h1>
             </div>
 
     <Swiper
@@ -131,10 +131,10 @@ return (
                         </div>
                         <div className="flex justify-between text-sm text-gray-600 mt-4">
                         <div>
-                            <strong>Location:</strong> <br /> {user.location}
+                            <strong>Location:</strong> {user.location}
                         </div>
                         <div>
-                            <strong>Rate:</strong> <br /> {user.rate}
+                            <strong>Rate:</strong> {user.rate}
                         </div>
                         </div>
                         <button className="mt-4 btn px-4 py-2 rounded-xl hover:bg-[#00BF83] hover:text-white transition">

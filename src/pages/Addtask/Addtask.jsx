@@ -1,4 +1,4 @@
-import React, { useState, use, useRef } from 'react';
+import React, { useState, use } from 'react';
 import { AuthContext } from '../../Contexts/AuthContext';
 import Swal from 'sweetalert2';
 import { Link } from 'react-router';
@@ -7,7 +7,7 @@ import { Link } from 'react-router';
 
 const Addtask = () => {
     const {user} = use(AuthContext);
-      const formRef = useRef(null);
+      // const formRef = useRef();
    
 
   const [form, setForm] = useState({
@@ -27,15 +27,13 @@ const Addtask = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-     const forms = formRef.current;
+    //  const forms = formRef.current.reset();
 
       const form = e.target;
       const formData = new FormData(form);
     //   const {email, password, ...restFormData} = Object.fromEntries(formData.entries())
     const taskData = Object.fromEntries(formData.entries())
     console.log('Task Submitted:', taskData);
-
-    // Add your logic here (e.g., send to backend)
     
         fetch('https://server-side-xi-six.vercel.app/tasks',{
             method: 'POST',
@@ -58,7 +56,7 @@ const Addtask = () => {
                     timer: 2000
                   });
 
-                  forms.reset();
+                  // forms.reset();
                  
               }
               
@@ -142,7 +140,7 @@ const Addtask = () => {
                     type="text"
                     name="userName"
                     className="input input-accent w-full"
-                    value={user.name}
+                    value={user.displayName}
                     readOnly
                 />
 
