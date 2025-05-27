@@ -3,6 +3,7 @@ import FeaturedTask from '../../components/FeaturedTask';
 import Slider from '../../components/Slider';
 import { useLoaderData } from 'react-router';
 import OurTalent from '../../components/Extra/OurTalent';
+import Counter from '../../components/Extra/Counter/Counter';
 
 const Home = () => {
     const tasks = useLoaderData();
@@ -17,6 +18,7 @@ const Home = () => {
                 }
             </div>
             <OurTalent></OurTalent>
+            <Counter></Counter>
         
         </div>
     );
