@@ -8,8 +8,8 @@ const Tasktable = ({task}) => {
   
     return (
         <>
-           <div>
-            <div className="card w-96 bg-base-100 shadow-md">
+          
+            <div className="card w-100 bg-base-100 shadow-md min-w-[600px]">
                 <div className="card-body">
 
                     <div className="flex items-start gap-4">
@@ -86,7 +86,7 @@ const Tasktable = ({task}) => {
                     </div>
                 </div>
             </div>   
-          </div>
+        
         </>
     );
 };
