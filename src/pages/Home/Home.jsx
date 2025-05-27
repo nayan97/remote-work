@@ -2,6 +2,7 @@ import React from 'react';
 import FeaturedTask from '../../components/FeaturedTask';
 import Slider from '../../components/Slider';
 import { useLoaderData } from 'react-router';
+import OurTalent from '../../components/Extra/OurTalent';
 
 const Home = () => {
     const tasks = useLoaderData();
@@ -15,6 +16,7 @@ const Home = () => {
                     tasks.map(task => <FeaturedTask key={task._id}  task={task}></FeaturedTask>)
                 }
             </div>
+            <OurTalent></OurTalent>
         
         </div>
     );
