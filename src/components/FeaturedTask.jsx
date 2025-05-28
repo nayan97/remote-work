@@ -55,7 +55,7 @@ budget} = task;
                     </div>
                     <div className="join join-vertical">
                         <Link to={`/tasks/${_id}`}>
-                          <button className="btn btn-success text-white join-item w-full">Button</button></Link>
+                          <button className="btn btn-success text-white join-item w-full">Task Details</button></Link>
                       
                     </div>
                 </div>

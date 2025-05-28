@@ -13,15 +13,42 @@ const Register = () => {
     password: '',
   });
 
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const validatePassword = (password) => {
+    const hasUpper = /[A-Z]/.test(password);
+    const hasLower = /[a-z]/.test(password);
+    const hasLength = password.length >= 6;
+    return hasUpper && hasLower && hasLength;
   };
+    const [passwordValid, setPasswordValid] = useState(false);
+     const [errorMessage, setErrorMessage] = useState('');
+     console.log(passwordValid)
+
+    const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm({ ...form, [name]: value });
+
+    if (name === 'password') {
+      const isValid = validatePassword(value);
+      setPasswordValid(isValid);
+      if (!isValid) {
+        setErrorMessage('Password must have uppercase, lowercase, and be at least 6 characters.');
+      } else {
+        setErrorMessage('');
+         setPasswordValid(true);
+      }
+    }
+
+
+  };
+
+
 
  const {createUser, updateUserProfile} = use(AuthContext);
  const navigate = useNavigate();
 
   const handleRegister = (e) => {
     e.preventDefault();
+
     const form = e.target;
     const formData = new FormData(form);
     
@@ -33,7 +60,7 @@ const Register = () => {
         .then(result =>{
           // console.log(result.user);
          updateUserProfile(form.name.value, form.photoURL.value);
-         console.log(form.name);
+        //  console.log(form.name);
           const userProfile = {
                 email,
                 ...restFormData,
@@ -54,8 +81,7 @@ const Register = () => {
             .then(res => res.json())
             .then(data =>{
               if(data.insertedId){
-
-                console.log("added");
+                // console.log("added");
                 Swal.fire({
                     position: "center",
                     icon: "success",
@@ -90,6 +116,12 @@ const Register = () => {
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
       <form onSubmit={handleRegister} className="bg-white p-8 rounded shadow-md w-full max-w-md">
         <h2 className="text-2xl font-bold mb-6 text-center">Register</h2>
+
+      {errorMessage && (
+        <div className="bg-red-100 text-red-700 p-2 mb-4 rounded">
+          {errorMessage}
+        </div>
+      )}
 
         <input
           type="text"

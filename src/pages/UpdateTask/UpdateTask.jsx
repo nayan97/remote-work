@@ -2,6 +2,9 @@ import React, {use} from 'react';
 import { useLoaderData, Link } from 'react-router';
 import { AuthContext } from '../../Contexts/AuthContext';
 import Swal from 'sweetalert2';
+import { useNavigate } from 'react-router';
+
+
 
 
 
@@ -9,6 +12,8 @@ const UpdateTask = () => {
       const {user} = use(AuthContext);
       const task = useLoaderData();
     // console.log(task._id);
+
+     const navigate = useNavigate();
 
 
     const handleUpdateSubmit = async (e) => {
@@ -40,7 +45,8 @@ const UpdateTask = () => {
                                     showConfirmButton: false,
                                     timer: 2000
                                     });
-                                    
+
+                                   navigate('/mytask') 
                                 }
                     
                         })
@@ -52,7 +58,7 @@ const UpdateTask = () => {
         <form onSubmit={handleUpdateSubmit} className="max-w-5xl mx-auto bg-white p-6 py-9 rounded shadow space-y-4">
             <div className="text-3xl font-semibold pb-4 flex justify-between">
             <h2>Update Task</h2>
-            <Link to="/alltask" className="btn btn-accent">View All Tasks</Link>
+            <Link to="/mytask" className="btn btn-accent">View All Tasks</Link>
             </div>
 
             <input

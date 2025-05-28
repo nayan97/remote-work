@@ -1,12 +1,20 @@
-# React + Vite
+##  Website Name: remotework
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+🎯 **Live URL**   https://freelance-marketplace-ap-bd8c8.web.app/
 
-Currently, two official plugins are available:
+## 🌟 Key Features of remotework
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 🎯 **Wide Talent Marketplace**  
+  Connects clients with freelancers in various categories including web development, design, writing, marketing, and more.
 
-## Expanding the ESLint configuration
+- 🔐 **Protected Routes & Smart Redirection**  
+  When users click the login button from the navbar or try to access protected routes, they are automatically redirected to the login page.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- 📮 **Task Posting & Bidding System**  
+  Users can post tasks, bid on tasks, and connect with others based on matching skills, budgets, and deadlines.
+
+- ⚙️ **Full CRUD Functionality via Express.js**  
+  Implemented Create, Read, Update, and Delete operations on the backend using Express.js for dynamic data management.
+
+- 🌗 **Dark/Light Theme Toggle**  
+  Seamless dark and light theme toggle available on the home page for an improved and accessible user experience.

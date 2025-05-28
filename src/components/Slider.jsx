@@ -9,7 +9,7 @@ const Slider = () => {
        
             <div className="absolute inset-0">
                 <img
-                src="https://img.daisyui.com/images/stock/photo-1625726411847-8cbb60cc71e6.webp"
+                src="https://i.ibb.co/BKBhG6sg/istockphoto-2203738421-2048x2048.jpg"
                 className="w-full h-full object-cover"
                 alt="banner"
                 />
@@ -28,7 +28,7 @@ const Slider = () => {
          
             <div className="absolute inset-0">
                 <img
-                src="https://img.daisyui.com/images/stock/photo-1609621838510-5ad474b7d25d.webp"
+                src="https://i.ibb.co/wZ9pgQZ5/istockphoto-2148178476-2048x2048.jpg"
                 className="w-full h-full object-cover"
                 alt="banner"
                 />
@@ -46,7 +46,7 @@ const Slider = () => {
           
             <div className="absolute inset-0">
                 <img
-                src="https://img.daisyui.com/images/stock/photo-1414694762283-acccc27bca85.webp"
+                src="https://i.ibb.co/BVShQqWj/photo-1605379399642-870262d3d051.jpg"
                 className="w-full h-full object-cover"
                 alt="banner"
                 />
@@ -64,7 +64,7 @@ const Slider = () => {
          
             <div className="absolute inset-0">
                 <img
-                src="https://img.daisyui.com/images/stock/photo-1665553365602-b2fb8e5d1707.webp"
+                src="https://i.ibb.co/9mMmrMH5/premium-photo-1678565879444-f87c8bd9f241.jpg"
                 className="w-full h-full object-cover"
                 alt="banner"
                 />

@@ -3,13 +3,14 @@ import Swal from 'sweetalert2';
 import { Link } from 'react-router';
 
 const Tasktable = ({task}) => {
-     const {_id, title, category} = task;
+     const {_id, title, category, deadline, budget} = task;
   
   
     return (
         <>
           
             <div className="card w-100 bg-base-100 shadow-md min-w-[600px]">
+                  
                 <div className="card-body">
 
                     <div className="flex items-start gap-4">
@@ -26,39 +27,13 @@ const Tasktable = ({task}) => {
 
                     <div className="flex gap-4 text-sm text-gray-500 mt-2">
                     <div className="flex items-center gap-1">
-                        <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-4 w-4"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        >
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M17.657 16.657L13.414 12l4.243-4.243m-1.414-1.414L12 10.586 7.757 6.343m0 11.314L12 13.414l4.243 4.243"
-                        />
-                        </svg>
-                        Miami
+                        <h1> Deadline: {
+                            deadline}</h1>
                     </div>
 
                     <div className="flex items-center gap-1">
-                        <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-4 w-4"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        >
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M8 7V3m8 4V3m-9 8h10m-6 4h2"
-                        />
-                        </svg>
-                        Posted 3 years ago
+                        <h1>
+                            Budget: { budget}$</h1>
                     </div>
                     </div>
 
@@ -81,11 +56,12 @@ const Tasktable = ({task}) => {
                     </div>
                     <div className="join join-vertical">
                         <Link to={`/tasks/${_id}`}>
-                          <button className="btn btn-success text-white join-item w-full">Button</button></Link>
+                          <button className="btn btn-success text-white join-item w-full">Task Details</button></Link>
                       
                     </div>
                 </div>
-            </div>   
+            </div>  
+         
         
         </>
     );
